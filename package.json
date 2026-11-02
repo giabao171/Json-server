@@ -4,13 +4,22 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env src/server.js",
+    "seed": "node --env-file=.env src/seed.js",
     "dev": "node --env-file=.env --watch src/server.js",
-    "seed": "node --env-file=.env src/seed.js"
+    "start": "node --env-file=.env src/server.js",
+    "dev:worker": "wrangler dev",
+    "preview": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check:worker": "wrangler deploy --dry-run"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "express": "^5.1.0",
     "mongodb": "^6.20.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.156.1"
   }
 }

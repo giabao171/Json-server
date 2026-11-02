@@ -1,16 +1,16 @@
 import express from 'express';
-import { ObjectId } from 'mongodb';
 
 export function createApp(db) {
   const app = express();
   app.disable('x-powered-by');
 
   app.get('/', (req, res) => {
-    res.json({ message: 'MongoDB API', endpoints: ['/api/products'] });
+    res.json({ message: 'MongoDB API', endpoints: ['/catalog/graphql'] });
   });
 
   app.get('/catalog/graphql', async (req, res) => {
-    const products = await db.collection('magento_products').find({}).limit(100).toArray();
+    const database = typeof db === 'function' ? await db() : db;
+    const products = await database.collection('magento_products').find({}).limit(100).toArray();
     res.json({ data: products });
   });
 

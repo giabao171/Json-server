@@ -1,0 +1,7 @@
+name = "json-server"
+main = "src/worker.js"
+compatibility_date = "2026-11-02"
+compatibility_flags = ["nodejs_compat", "enable_nodejs_http_server_modules"]
+
+[vars]
+MONGODB_DB = "yamato_json"
